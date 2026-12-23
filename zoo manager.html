@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Zoo Manager</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #fff3d6;
+            color: #1f1b24;
+            margin: 24px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+            color: #b83227;
+        }
+
+        #zoo {
+            background-color: #ffffff;
+            border: 3px solid #1b7f79;
+            padding: 12px;
+            margin-top: 14px;
+            width: 480px;
+        }
+
+        section.zone {
+            border: 2px solid #2b2d42;
+            border-left: 8px solid #ef8354;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #ffe8c2;
+        }
+
+        section.zone#elephantZone {
+            border-left-color: #2ec4b6;
+            background-color: #d8f3f0;
+        }
+
+        section.zone#pandaZone {
+            border-left-color: #9b5de5;
+            background-color: #efe5ff;
+        }
+
+        section.zone:last-child {
+            margin-bottom: 0;
+        }
+
+        section.zone h3 {
+            font-size: 16px;
+            margin: 0 0 4px 0;
+            color: #1f1b24;
+        }
+
+        section.zone small {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .animal {
+            font-weight: bold;
+            color: #d62828;
+        }
+
+        .controls {
+            margin-top: 12px;
+        }
+
+        button {
+            padding: 9px 16px;
+            margin-right: 8px;
+            font-family: Verdana, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #1b7f79;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button.open-btn {
+            background-color: #2a9d8f;
+        }
+
+        button.close-btn {
+            background-color: #d62828;
+        }
+
+        button.reset-btn {
+            background-color: #5c4d7d;
+        }
+
+        pre#output {
+            margin-top: 14px;
+            width: 480px;
+            background-color: #22223b;
+            color: #f8edeb;
+            border: 3px solid #f77f00;
+            padding: 12px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Digital Zoo Manager</h1>
+        <aside>Click the buttons to open, manage, reset, or close the zoo.</aside>
+    </header>
+
+    <main id="zoo">
+        <section class="zone" id="lionZone">
+            <h3>Lion Enclosure</h3><small>Resident: <strong class="animal">Lion</strong></small>
+        </section>
+
+        <section class="zone" id="elephantZone">
+            <h3>Elephant Enclosure</h3><small>Resident: <strong class="animal">Elephant</strong></small>
+        </section>
+
+        <section class="zone" id="pandaZone">
+            <h3>Panda Enclosure</h3><small>Resident: <strong class="animal">Panda</strong></small>
+        </section>
+    </main>
+
+    <nav class="controls">
+        <button class="open-btn" onclick="openZoo()">Open Zoo</button>
+        <button class="close-btn" onclick="closeZoo()">Close Zoo</button>
+        <button onclick="manageZoo()">Manage Zoo</button>
+        <button class="reset-btn" onclick="resetZoo()">Reset</button>
+    </nav>
+
+    <pre id="output"></pre>
+
+    <script>
+        function openZoo() {
+            const zoo = document.getElementById("zoo");
+            const output = document.getElementById("output");
+
+            zoo.style.display = "block";
+            output.textContent = "Zoo is now OPEN.";
+        }
+
+        function closeZoo() {
+            const zoo = document.getElementById("zoo");
+            const output = document.getElementById("output");
+
+            zoo.style.display = "none";
+            output.textContent = "Zoo is now CLOSED.";
+        }
+
+        function manageZoo() {
+            const zoo = document.getElementById("zoo");
+            const lionZone = document.getElementById("lionZone");
+            const elephantZone = document.getElementById("elephantZone");
+            const pandaZone = document.getElementById("pandaZone");
+            const output = document.getElementById("output");
+
+            zoo.style.display = "block";
+
+            const parentId = lionZone.parentNode.id;
+            const totalZones = zoo.children.length;
+            const firstChild = zoo.children[0].id;
+            const secondChild = zoo.children[1].id;
+            const thirdChild = zoo.children[2].id;
+            const nextSibling = lionZone.nextElementSibling ? lionZone.nextElementSibling.id : "none";
+            const prevSibling = pandaZone.previousElementSibling ? pandaZone.previousElementSibling.id : "none";
+
+            const elementNodeType = lionZone.nodeType;
+            const animalTextNode = lionZone.querySelector(".animal").firstChild;
+            const textNodeType = animalTextNode ? animalTextNode.nodeType : 0;
+
+            lionZone.style.backgroundColor = "#ffbe0b";
+            elephantZone.style.backgroundColor = "#4cc9f0";
+            pandaZone.style.backgroundColor = "#c77dff";
+
+            lionZone.querySelector("h3").textContent = "Lion Enclosure (Checked)";
+            elephantZone.querySelector("h3").textContent = "Elephant Enclosure (Checked)";
+            pandaZone.querySelector("h3").textContent = "Panda Enclosure (Checked)";
+
+            output.textContent =
+                "Parent: " + parentId + "\n" +
+                "Total child zones: " + totalZones + "\n" +
+                "Children: " + firstChild + ", " + secondChild + ", " + thirdChild + "\n" +
+                "Next sibling of lionZone: " + nextSibling + "\n" +
+                "Previous sibling of pandaZone: " + prevSibling + "\n" +
+                "Element nodeType: " + elementNodeType + "\n" +
+                "Animal text nodeType: " + textNodeType;
+        }
+
+        function resetZoo() {
+            const zoo = document.getElementById("zoo");
+            const lionZone = document.getElementById("lionZone");
+            const elephantZone = document.getElementById("elephantZone");
+            const pandaZone = document.getElementById("pandaZone");
+            const output = document.getElementById("output");
+
+            zoo.style.display = "block";
+
+            lionZone.style.backgroundColor = "#ffe8c2";
+            elephantZone.style.backgroundColor = "#d8f3f0";
+            pandaZone.style.backgroundColor = "#efe5ff";
+
+            lionZone.querySelector("h3").textContent = "Lion Enclosure";
+            elephantZone.querySelector("h3").textContent = "Elephant Enclosure";
+            pandaZone.querySelector("h3").textContent = "Panda Enclosure";
+
+            output.textContent = "Output will show here.";
+        }
+    </script>
+
+</body>
+
+</html>
